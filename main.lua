@@ -1645,6 +1645,11 @@ local function GetIcon(icon, source)
     end
 
     if source == "Custom" then
+        if type(icon) == "string"
+            and (icon:match("^rbxasset://") or icon:match("^rbxassetid://")) then
+            return icon
+        end
+
         -- icon is expected to be a raw Roblox asset id (string or number)
         local id = tostring(icon):match("(%d+)")
         if id and not isStudio then
