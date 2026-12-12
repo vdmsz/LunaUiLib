@@ -1640,11 +1640,18 @@ end
 -- GetIcon
 -- ============================================================
 local function GetIcon(icon, source)
+    if icon == nil or icon == "" then
+        return "rbxassetid://10711661379"
+    end
+
     if source == "Custom" then
         -- icon is expected to be a raw Roblox asset id (string or number)
         local id = tostring(icon):match("(%d+)")
         if id and not isStudio then
-            return RobloxIdToAsset(id, "Custom_" .. id .. ".png")
+            local cached = RobloxIdToAsset(id, "Custom_" .. id .. ".png")
+            if cached then
+                return cached
+            end
         end
         return "rbxassetid://" .. tostring(icon)
 
@@ -1701,7 +1708,7 @@ local function GetIcon(icon, source)
         if icon ~= nil and IconModule[source] then
             local sourceicon = IconModule[source]
             local url = sourceicon[icon]
-            if not url then return nil end
+            if not url then return "rbxassetid://10711661379" end
 
             -- Every Material entry is an http://www.roblox.com/asset/?id=NNN
             -- or a plain rbxassetid:// string — route both through the cache.
@@ -1715,7 +1722,7 @@ local function GetIcon(icon, source)
 
             return url
         else
-            return nil
+            return "rbxassetid://10711661379"
         end
     end
 end
