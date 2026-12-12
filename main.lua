@@ -1798,6 +1798,20 @@ local function BlurModule(Frame)
 
 		local acos, max, pi, sqrt = math.acos, math.max, math.pi, math.sqrt
 		local sz = 0.22
+		local function EnsureWedgeMesh(part)
+			local mesh = part:FindFirstChild('WedgeMesh')
+			if not mesh or not mesh:IsA('SpecialMesh') then
+				if mesh then
+					mesh:Destroy()
+				end
+				mesh = Instance.new('SpecialMesh')
+				mesh.Name = 'WedgeMesh'
+				mesh.MeshType = 2
+				mesh.Parent = part
+			end
+			return mesh
+		end
+
 		local function DrawTriangle(v1, v2, v3, p0, p1) -- I think Stravant wrote this function
 
 			local s1 = (v1 - v2).magnitude
@@ -1851,17 +1865,14 @@ local function BlurModule(Frame)
 				p0.CastShadow = false
 				p0.Material = MTREL
 				p0.Size = Vector3.new(sz, sz, sz)
-				local mesh = Instance.new('SpecialMesh', p0)
-				mesh.MeshType = 2
-				mesh.Name = 'WedgeMesh'
 			end
-			p0.WedgeMesh.Scale = Vector3.new(0, perp/sz, para/sz)
+			EnsureWedgeMesh(p0).Scale = Vector3.new(0, perp/sz, para/sz)
 			p0.CFrame = cf0
 
 			if not p1 then
 				p1 = p0:clone()
 			end
-			p1.WedgeMesh.Scale = Vector3.new(0, perp/sz, dif_para/sz)
+			EnsureWedgeMesh(p1).Scale = Vector3.new(0, perp/sz, dif_para/sz)
 			p1.CFrame = cf1
 
 			return p0, p1
