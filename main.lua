@@ -2695,6 +2695,7 @@ function Luna:CreateWindow(WindowSettings)
 			tween(HomeTabButton, {BackgroundTransparency = 0})
 			tween(HomeTabButton.UIStroke, {Transparency = 0.41})
 
+			Elements.UIPageLayout.Animated = false
 			Elements.UIPageLayout:JumpTo(HomeTabPage)
 
 			task.wait(0.05)
@@ -2880,12 +2881,14 @@ function Luna:CreateWindow(WindowSettings)
 			end
 		end
 		TabPage.Parent = Elements
+		Elements.UIPageLayout.Animated = false
 
 		function Tab:Activate()
 			tween(TabButton.ImageLabel, {ImageColor3 = Color3.fromRGB(255,255,255)})
 			tween(TabButton, {BackgroundTransparency = 0})
 			tween(TabButton.UIStroke, {Transparency = 0.41})
 
+			Elements.UIPageLayout.Animated = false
 			Elements.UIPageLayout:JumpTo(TabPage)
 
 			task.wait(0.05)
